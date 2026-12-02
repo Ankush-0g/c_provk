@@ -1,0 +1,1823 @@
+C LAB ASSIGNMENTS 1 TO 9 - QUESTIONS AND ANSWERS
+Compile: gcc file.c -o file -lm   |   Run: ./file
+
+======================================================================
+ASSIGNMENT 1
+======================================================================
+// FILE: Assignment_1/SetA_01_even_numbers.c
+/*
+ * Assignment 1, Set A, Q1: Write a program to accept an integer n and display all even numbers upto n.
+ */
+#include <stdio.h>
+int main()
+{
+    int n, i;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    for (i = 2; i <= n; i += 2)
+        printf("%d ", i);
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_02_sum_x_to_y.c
+/*
+ * Assignment 1, Set A, Q2: Accept two integers x and y and calculate the sum of all integers between x and y (both inclusive).
+ */
+#include <stdio.h>
+int main()
+{
+    int x, y, t, i, sum = 0;
+    printf("Enter x and y: ");
+    scanf("%d %d", &x, &y);
+    if (x > y) { t = x; x = y; y = t; }
+    for (i = x; i <= y; i++)
+        sum += i;
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_03_power.c
+/*
+ * Assignment 1, Set A, Q3: Write a program to accept two integers x and n and compute x^n.
+ */
+#include <stdio.h>
+int main()
+{
+    int x, n, i;
+    long result = 1;
+    printf("Enter x and n: ");
+    scanf("%d %d", &x, &n);
+    for (i = 1; i <= n; i++)
+        result *= x;
+    printf("%d ^ %d = %ld\n", x, n, result);
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_04_prime_check.c
+/*
+ * Assignment 1, Set A, Q4: Write a program to accept an integer and check if it is prime or not.
+ */
+#include <stdio.h>
+int main()
+{
+    int n, i, flag = 1;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    if (n < 2) flag = 0;
+    for (i = 2; i * i <= n; i++)
+        if (n % i == 0) { flag = 0; break; }
+    if (flag) printf("%d is prime\n", n);
+    else      printf("%d is not prime\n", n);
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_05_count_digits.c
+/*
+ * Assignment 1, Set A, Q5: Write a program to accept an integer and count the number of digits in the number.
+ */
+#include <stdio.h>
+int main()
+{
+    int n, count = 0;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    if (n < 0) n = -n;
+    if (n == 0) count = 1;
+    while (n > 0) { count++; n /= 10; }
+    printf("Number of digits = %d\n", count);
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_06_next_n_chars.c
+/*
+ * Assignment 1, Set A, Q6: Write a program to accept a character, an integer n and display the next n characters.
+ */
+#include <stdio.h>
+int main()
+{
+    char ch;
+    int n, i;
+    printf("Enter a character and n: ");
+    scanf(" %c %d", &ch, &n);
+    for (i = 1; i <= n; i++)
+        printf("%c ", ch + i);
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_07_primes_between.c
+/*
+ * Assignment 1, Set A, Q7: Write a program to display all prime numbers between __ and __.
+ */
+#include <stdio.h>
+int main()
+{
+    int a, b, n, i, flag;
+    printf("Enter lower and upper limit: ");
+    scanf("%d %d", &a, &b);
+    for (n = a; n <= b; n++)
+    {
+        if (n < 2) continue;
+        flag = 1;
+        for (i = 2; i * i <= n; i++)
+            if (n % i == 0) { flag = 0; break; }
+        if (flag) printf("%d ", n);
+    }
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_08_multiplication_tables.c
+/*
+ * Assignment 1, Set A, Q8: Write a program to display multiplication tables from a to b having n multiples each. The output should be displayed in tabular format (e.g. tables of 2 to 9 having 10 multiples each).
+ */
+#include <stdio.h>
+int main()
+{
+    int a, b, n, i, t;
+    printf("Enter first table, last table and number of multiples: ");
+    scanf("%d %d %d", &a, &b, &n);
+    for (i = 1; i <= n; i++)
+    {
+        for (t = a; t <= b; t++)
+            printf("%d x %2d = %3d    ", t, i, t * i);
+        printf("\n");
+    }
+    return 0;
+}
+
+// FILE: Assignment_1/SetA_09_letter_triangle.c
+/*
+ * Assignment 1, Set A, Q9: Modify the sample program 1 to display n lines as follows (here n=4):
+ * A B C D
+ * E F G
+ * H I
+ * J
+ */
+#include <stdio.h>
+int main()
+{
+    int n, i, j;
+    char ch = 'A';
+    printf("Enter n: ");
+    scanf("%d", &n);
+    for (i = n; i >= 1; i--)
+    {
+        for (j = 1; j <= i; j++)
+            printf("%c ", ch++);
+        printf("\n");
+    }
+    return 0;
+}
+
+// FILE: Assignment_1/SetB_01_series_odd_multiples.c
+/*
+ * Assignment 1, Set B, Q1: Write a program to accept real number x and integer n and calculate the sum of first n terms of the series x + 3x + 5x + 7x + ...
+ */
+#include <stdio.h>
+int main()
+{
+    float x, sum = 0;
+    int n, i;
+    printf("Enter x and n: ");
+    scanf("%f %d", &x, &n);
+    for (i = 1; i <= n; i++)
+        sum += (2 * i - 1) * x;
+    printf("Sum = %.2f\n", sum);
+    return 0;
+}
+
+// FILE: Assignment_1/SetB_02_series_i_by_x_power_i.c
+/*
+ * Assignment 1, Set B, Q2: Write a program to accept real number x and integer n and calculate the sum of first n terms of the series  Sum = 1/x + 2/x^2 + 3/x^3 + ... + n/x^n
+ */
+#include <stdio.h>
+int main()
+{
+    float x, p = 1, sum = 0;
+    int n, i;
+    printf("Enter x and n: ");
+    scanf("%f %d", &x, &n);
+    for (i = 1; i <= n; i++)
+    {
+        p *= x;               /* p = x^i */
+        sum += i / p;
+    }
+    printf("Sum = %.4f\n", sum);
+    return 0;
+}
+
+// FILE: Assignment_1/SetC_01_palindrome_number.c
+/*
+ * Assignment 1, Set C, Q1: Write a program which accepts a number and checks if the number is a palindrome (number = reverse of number). Ex: 3472 -> not a palindrome, 262 -> palindrome.
+ */
+#include <stdio.h>
+int main()
+{
+    int n, t, rev = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    t = n;
+    while (t > 0)
+    {
+        rev = rev * 10 + t % 10;
+        t /= 10;
+    }
+    if (rev == n) printf("It is a palindrome\n");
+    else          printf("It is not a palindrome\n");
+    return 0;
+}
+
+// FILE: Assignment_1/SetC_02_armstrong_1_to_500.c
+/*
+ * Assignment 1, Set C, Q2: Write a program to display all Armstrong numbers between 1 and 500 (sum of cube of digits = number itself, e.g. 153 = 1*1*1 + 5*5*5 + 3*3*3).
+ */
+#include <stdio.h>
+int main()
+{
+    int n, t, d, sum;
+    for (n = 1; n <= 500; n++)
+    {
+        t = n; sum = 0;
+        while (t > 0)
+        {
+            d = t % 10;
+            sum += d * d * d;
+            t /= 10;
+        }
+        if (sum == n) printf("%d ", n);
+    }
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_1/SetC_03_perfect_numbers.c
+/*
+ * Assignment 1, Set C, Q3: Display all perfect numbers below 500. [A perfect number is a number such that the sum of its factors is equal to the number itself. Ex: 6 (1+2+3), 28 (1+2+4+7+14)]
+ */
+#include <stdio.h>
+int main()
+{
+    int n, i, sum;
+    for (n = 2; n < 500; n++)
+    {
+        sum = 0;
+        for (i = 1; i <= n / 2; i++)
+            if (n % i == 0) sum += i;
+        if (sum == n) printf("%d ", n);
+    }
+    printf("\n");
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 2
+======================================================================
+// FILE: Assignment_2/SetA_01_math_menu.c
+/*
+ * Assignment 2, Set A, Q1: Write a menu driven program to perform the following operations till the user selects Exit. Accept appropriate data for each option. Use standard library functions from math.h: i. Sine ii. Cosine iii. log iv. e^x v. Square Root vi. Exit
+ * (compile with: gcc file.c -lm)
+ */
+#include <stdio.h>
+#include <math.h>
+#define PI 3.14159265358979
+int main()
+{
+    int ch;
+    double x;
+    do
+    {
+        printf("\n1. Sine\n2. Cosine\n3. Log\n4. e^x\n5. Square Root\n6. Exit\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+        case 1:
+            printf("Enter angle in degrees: ");
+            scanf("%lf", &x);
+            printf("sin(%.2f) = %.4f\n", x, sin(x * PI / 180));
+            break;
+        case 2:
+            printf("Enter angle in degrees: ");
+            scanf("%lf", &x);
+            printf("cos(%.2f) = %.4f\n", x, cos(x * PI / 180));
+            break;
+        case 3:
+            printf("Enter a positive number: ");
+            scanf("%lf", &x);
+            if (x > 0) printf("log(%.2f) = %.4f\n", x, log(x));
+            else       printf("Log of non-positive number is undefined\n");
+            break;
+        case 4:
+            printf("Enter x: ");
+            scanf("%lf", &x);
+            printf("e^%.2f = %.4f\n", x, exp(x));
+            break;
+        case 5:
+            printf("Enter a number: ");
+            scanf("%lf", &x);
+            if (x >= 0) printf("sqrt(%.2f) = %.4f\n", x, sqrt(x));
+            else        printf("Square root of negative number is not real\n");
+            break;
+        case 6:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+        }
+    } while (ch != 6);
+    return 0;
+}
+
+// FILE: Assignment_2/SetA_02_complex_numbers_menu.c
+/*
+ * Assignment 2, Set A, Q2: Accept two complex numbers from the user (real part, imaginary part). Write a menu driven program to perform the following operations till the user selects Exit: i. ADD ii. SUBTRACT iii. MULTIPLY iv. EXIT
+ */
+#include <stdio.h>
+int main()
+{
+    float a, b, c, d;
+    int ch;
+    printf("Enter first complex number (real imaginary): ");
+    scanf("%f %f", &a, &b);
+    printf("Enter second complex number (real imaginary): ");
+    scanf("%f %f", &c, &d);
+    do
+    {
+        printf("\n1. ADD\n2. SUBTRACT\n3. MULTIPLY\n4. EXIT\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+        case 1:
+            printf("Sum = %.2f + %.2fi\n", a + c, b + d);
+            break;
+        case 2:
+            printf("Difference = %.2f + %.2fi\n", a - c, b - d);
+            break;
+        case 3:
+            printf("Product = %.2f + %.2fi\n", a * c - b * d, a * d + b * c);
+            break;
+        case 4:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+        }
+    } while (ch != 4);
+    return 0;
+}
+
+// FILE: Assignment_2/SetB_01_character_menu.c
+/*
+ * Assignment 2, Set B, Q1: Write a menu driven program to perform the following operations on a character type variable: i. Check if it is an alphabet ii. Check if it is a digit; if it is a digit find its cube (use math.h) iii. Check if it is a lowercase alphabet; display its next character in uppercase iv. Check if it is an uppercase alphabet; display its next character in lowercase v. Exit
+ * (compile with: gcc file.c -lm)
+ */
+#include <stdio.h>
+#include <ctype.h>
+#include <math.h>
+int main()
+{
+    char c;
+    int ch;
+    printf("Enter a character: ");
+    scanf(" %c", &c);
+    do
+    {
+        printf("\n1. Check alphabet\n2. Check digit (and cube)\n3. Lowercase -> next char in uppercase\n4. Uppercase -> next char in lowercase\n5. Exit\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+        case 1:
+            if (isalpha(c)) printf("'%c' is an alphabet\n", c);
+            else            printf("'%c' is not an alphabet\n", c);
+            break;
+        case 2:
+            if (isdigit(c)) printf("'%c' is a digit, cube = %.0f\n", c, pow(c - '0', 3));
+            else            printf("'%c' is not a digit\n", c);
+            break;
+        case 3:
+            if (islower(c))
+                printf("Next character in uppercase: %c\n", c == 'z' ? 'A' : toupper(c + 1));
+            else
+                printf("'%c' is not a lowercase alphabet\n", c);
+            break;
+        case 4:
+            if (isupper(c))
+                printf("Next character in lowercase: %c\n", c == 'Z' ? 'a' : tolower(c + 1));
+            else
+                printf("'%c' is not an uppercase alphabet\n", c);
+            break;
+        case 5:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+        }
+    } while (ch != 5);
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 3
+======================================================================
+// FILE: Assignment_3/SetA_01_max_function.c
+/*
+ * Assignment 3, Set A, Q1: Write a function Max, which accepts two integers as parameters and returns maximum number to the calling function. Use this function in main to accept 3 numbers.
+ */
+#include <stdio.h>
+int Max(int a, int b)
+{
+    return (a > b) ? a : b;
+}
+int main()
+{
+    int a, b, c, m;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+    m = Max(Max(a, b), c);
+    printf("Maximum = %d\n", m);
+    return 0;
+}
+
+// FILE: Assignment_3/SetA_02_isPrime_function.c
+/*
+ * Assignment 3, Set A, Q2: Write a function isPrime, which accepts an integer as parameter and returns 1 if the number is prime, 0 otherwise. Use this function in main to accept n numbers and check if they are prime or not (till user Quit).
+ */
+#include <stdio.h>
+int isPrime(int n)
+{
+    int i;
+    if (n < 2) return 0;
+    for (i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+int main()
+{
+    int n;
+    char ch;
+    do
+    {
+        printf("Enter a number: ");
+        scanf("%d", &n);
+        if (isPrime(n)) printf("%d is prime\n", n);
+        else            printf("%d is not prime\n", n);
+        printf("Continue? (y/n): ");
+        scanf(" %c", &ch);
+    } while (ch == 'y' || ch == 'Y');
+    return 0;
+}
+
+// FILE: Assignment_3/SetB_01_isEven_function.c
+/*
+ * Assignment 3, Set B, Q1: Write a function isEven, which accepts an integer as parameter and returns 1 if the number is even, and 0 otherwise. Use this function in main to accept n numbers and check if they are even or odd.
+ */
+#include <stdio.h>
+int isEven(int n)
+{
+    return n % 2 == 0;
+}
+int main()
+{
+    int n, i, x;
+    printf("How many numbers? ");
+    scanf("%d", &n);
+    for (i = 1; i <= n; i++)
+    {
+        printf("Enter number %d: ", i);
+        scanf("%d", &x);
+        if (isEven(x)) printf("%d is even\n", x);
+        else           printf("%d is odd\n", x);
+    }
+    return 0;
+}
+
+// FILE: Assignment_3/SetB_02_display_next_n_chars.c
+/*
+ * Assignment 3, Set B, Q2: Write a function which accepts a character and integer n as parameter and displays the next n characters.
+ */
+#include <stdio.h>
+void nextChars(char ch, int n)
+{
+    int i;
+    for (i = 1; i <= n; i++)
+        printf("%c ", ch + i);
+    printf("\n");
+}
+int main()
+{
+    char ch;
+    int n;
+    printf("Enter a character and n: ");
+    scanf(" %c %d", &ch, &n);
+    nextChars(ch, n);
+    return 0;
+}
+
+// FILE: Assignment_3/SetC_01_recursive_fibonacci.c
+/*
+ * Assignment 3, Set C, Q1: Write a recursive function to calculate the nth Fibonacci number. Use this function in main to display the first n Fibonacci numbers. fib(n) = 1 if n = 1 or 2; fib(n) = fib(n-2) + fib(n-1) if n > 2.
+ */
+#include <stdio.h>
+int fib(int n)
+{
+    if (n == 1 || n == 2)
+        return 1;
+    return fib(n - 2) + fib(n - 1);
+}
+int main()
+{
+    int n, i;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    for (i = 1; i <= n; i++)
+        printf("%d ", fib(i));
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_3/SetC_02_char_type_count_EOF.c
+/*
+ * Assignment 3, Set C, Q2: Write a function that accepts a character as parameter and returns 1 if it is an alphabet, 2 if it is a digit and 3 if it is a special symbol. In main, accept characters till the user enters EOF and use the function to count the total number of alphabets, digits and special symbols entered.
+ * (End input with Ctrl+D on Linux / Ctrl+Z then Enter on Windows)
+ */
+#include <stdio.h>
+#include <ctype.h>
+int type(char c)
+{
+    if (isalpha(c)) return 1;
+    if (isdigit(c)) return 2;
+    return 3;
+}
+int main()
+{
+    int ch, alpha = 0, digit = 0, special = 0;
+    printf("Enter characters (EOF to stop):\n");
+    while ((ch = getchar()) != EOF)
+    {
+        if (isspace(ch)) continue;      /* ignore blanks and newlines */
+        switch (type(ch))
+        {
+        case 1: alpha++;   break;
+        case 2: digit++;   break;
+        case 3: special++; break;
+        }
+    }
+    printf("\nAlphabets = %d\nDigits = %d\nSpecial symbols = %d\n", alpha, digit, special);
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 4
+======================================================================
+// FILE: Assignment_4/SetA_01_largest_smallest.c
+/*
+ * Assignment 4, Set A, Q1: Write a program to accept n numbers in an array and display the largest and smallest number of the array.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[50], n, i, max, min;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    max = min = a[0];
+    for (i = 1; i < n; i++)
+    {
+        if (a[i] > max) max = a[i];
+        if (a[i] < min) min = a[i];
+    }
+    printf("Largest = %d\nSmallest = %d\n", max, min);
+    return 0;
+}
+
+// FILE: Assignment_4/SetA_02_hit_count.c
+/*
+ * Assignment 4, Set A, Q2: Write a program to accept numbers in the range of 1 to 25. Enter -1 to stop accepting the numbers. Further accept a digit from the user from the given range and find the number of times that number has been entered (i.e. Hit Count of that number).
+ */
+#include <stdio.h>
+int main()
+{
+    int count[26] = {0}, x, s;
+    printf("Enter numbers between 1 and 25 (-1 to stop):\n");
+    while (1)
+    {
+        scanf("%d", &x);
+        if (x == -1) break;
+        if (x >= 1 && x <= 25) count[x]++;
+        else printf("Out of range, ignored\n");
+    }
+    printf("Enter number to search (1-25): ");
+    scanf("%d", &s);
+    if (s >= 1 && s <= 25)
+        printf("Hit count of %d = %d\n", s, count[s]);
+    else
+        printf("Number out of range\n");
+    return 0;
+}
+
+// FILE: Assignment_4/SetA_03_count_occurrences_function.c
+/*
+ * Assignment 4, Set A, Q3: Write a function which accepts an integer array and an integer as parameters and counts the occurrences of the number in that array. Example: Input 1 5 2 1 6 3 8 2 9 15 1 30, Number to search: 1  Output: 1 occurs 3 times
+ */
+#include <stdio.h>
+int countOcc(int a[], int n, int x)
+{
+    int i, c = 0;
+    for (i = 0; i < n; i++)
+        if (a[i] == x) c++;
+    return c;
+}
+int main()
+{
+    int a[50], n, i, x;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    printf("Number to search: ");
+    scanf("%d", &x);
+    printf("%d occurs %d times\n", x, countOcc(a, n, x));
+    return 0;
+}
+
+// FILE: Assignment_4/SetA_04_add_matrices.c
+/*
+ * Assignment 4, Set A, Q4: Write a program to add two matrices. Write separate functions to accept, add and display the matrices.
+ */
+#include <stdio.h>
+void accept(int a[][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            scanf("%d", &a[i][j]);
+}
+void add(int a[][10], int b[][10], int s[][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+        for (j = 0; j < c; j++)
+            s[i][j] = a[i][j] + b[i][j];
+}
+void display(int a[][10], int r, int c)
+{
+    int i, j;
+    for (i = 0; i < r; i++)
+    {
+        for (j = 0; j < c; j++)
+            printf("%4d", a[i][j]);
+        printf("\n");
+    }
+}
+int main()
+{
+    int a[10][10], b[10][10], s[10][10], r, c;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+    printf("Enter first matrix:\n");
+    accept(a, r, c);
+    printf("Enter second matrix:\n");
+    accept(b, r, c);
+    add(a, b, s, r, c);
+    printf("Sum of matrices:\n");
+    display(s, r, c);
+    return 0;
+}
+
+// FILE: Assignment_4/SetB_01_average.c
+/*
+ * Assignment 4, Set B, Q1: Write a program to accept n numbers in an array and calculate the average of n numbers.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[50], n, i, sum = 0;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+        sum += a[i];
+    }
+    printf("Average = %.2f\n", (float)sum / n);
+    return 0;
+}
+
+// FILE: Assignment_4/SetB_02_diagonal_sum.c
+/*
+ * Assignment 4, Set B, Q2: Write a program to find the sum of diagonal elements of a matrix.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[10][10], n, i, j, d1 = 0, d2 = 0;
+    printf("Enter order of square matrix: ");
+    scanf("%d", &n);
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    for (i = 0; i < n; i++)
+    {
+        d1 += a[i][i];
+        d2 += a[i][n - 1 - i];
+    }
+    printf("Sum of main diagonal = %d\n", d1);
+    printf("Sum of other diagonal = %d\n", d2);
+    return 0;
+}
+
+// FILE: Assignment_4/SetC_01_remove_duplicates.c
+/*
+ * Assignment 4, Set C, Q1: Write a program to remove all duplicate elements from an array.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[50], n, i, j, k;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    for (i = 0; i < n; i++)
+    {
+        for (j = i + 1; j < n; )
+        {
+            if (a[j] == a[i])
+            {
+                for (k = j; k < n - 1; k++)
+                    a[k] = a[k + 1];
+                n--;
+            }
+            else
+                j++;
+        }
+    }
+    printf("Array after removing duplicates: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_4/SetC_02_matrix_row_col_sums.c
+/*
+ * Assignment 4, Set C, Q2: Write a program to accept an m X n matrix and display an (m+1) X (n+1) matrix such that the (m+1)th row contains the sum of corresponding columns and the (n+1)th column contains the sum of the corresponding row.
+ * Example: 1 2 3 / 4 5 6 / 7 8 9  ->  1 2 3 6 / 4 5 6 15 / 7 8 9 24 / 12 15 18 45
+ */
+#include <stdio.h>
+int main()
+{
+    int a[11][11] = {0}, m, n, i, j;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < m; i++)
+        for (j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+            a[i][n] += a[i][j];      /* row sum */
+            a[m][j] += a[i][j];      /* column sum */
+            a[m][n] += a[i][j];      /* grand total */
+        }
+    printf("Resultant matrix:\n");
+    for (i = 0; i <= m; i++)
+    {
+        for (j = 0; j <= n; j++)
+            printf("%5d", a[i][j]);
+        printf("\n");
+    }
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 5
+======================================================================
+// FILE: Assignment_5/SetA_01_pointer_arithmetic.c
+/*
+ * Assignment 5, Set A, Q1: Write a program to read two integers using pointers and perform all arithmetic operations on them.
+ */
+#include <stdio.h>
+int main()
+{
+    int a, b, *p = &a, *q = &b;
+    printf("Enter two integers: ");
+    scanf("%d %d", p, q);
+    printf("Addition       = %d\n", *p + *q);
+    printf("Subtraction    = %d\n", *p - *q);
+    printf("Multiplication = %d\n", *p * *q);
+    if (*q != 0)
+    {
+        printf("Division       = %.2f\n", (float)*p / *q);
+        printf("Modulus        = %d\n", *p % *q);
+    }
+    else
+        printf("Division by zero not possible\n");
+    return 0;
+}
+
+// FILE: Assignment_5/SetA_02_even_odd_pointer.c
+/*
+ * Assignment 5, Set A, Q2: Write a program to accept an integer using pointer and check whether it is even or odd.
+ */
+#include <stdio.h>
+int main()
+{
+    int n, *p = &n;
+    printf("Enter an integer: ");
+    scanf("%d", p);
+    if (*p % 2 == 0) printf("%d is even\n", *p);
+    else             printf("%d is odd\n", *p);
+    return 0;
+}
+
+// FILE: Assignment_5/SetA_03_max_two_pointers.c
+/*
+ * Assignment 5, Set A, Q3: Write a program to find maximum from two integers using pointers.
+ */
+#include <stdio.h>
+int main()
+{
+    int a, b, *p = &a, *q = &b;
+    printf("Enter two integers: ");
+    scanf("%d %d", p, q);
+    if (*p > *q) printf("Maximum = %d\n", *p);
+    else         printf("Maximum = %d\n", *q);
+    return 0;
+}
+
+// FILE: Assignment_5/SetA_04_reverse_array_pointer.c
+/*
+ * Assignment 5, Set A, Q4: Write a program to display the elements of an array containing n integers in the reverse order using a pointer to the array.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[50], n, i, *p;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+    p = a;
+    printf("Array in reverse order: ");
+    for (i = n - 1; i >= 0; i--)
+        printf("%d ", *(p + i));
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_5/SetB_01_min_using_pointers.c
+/*
+ * Assignment 5, Set B, Q1: Write a program to read N integers in an array using pointers and display minimum from them.
+ */
+#include <stdio.h>
+int main()
+{
+    int a[50], n, i, *p = a, min;
+    printf("Enter N: ");
+    scanf("%d", &n);
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", p + i);
+    min = *p;
+    for (i = 1; i < n; i++)
+        if (*(p + i) < min) min = *(p + i);
+    printf("Minimum = %d\n", min);
+    return 0;
+}
+
+// FILE: Assignment_5/SetB_02_min_max_function.c
+/*
+ * Assignment 5, Set B, Q2: Accept n integers in array A in main. Write a function which takes this array as parameter and finds minimum and maximum from it. Display these values in main.
+ */
+#include <stdio.h>
+void minMax(int a[], int n, int *min, int *max)
+{
+    int i;
+    *min = *max = a[0];
+    for (i = 1; i < n; i++)
+    {
+        if (a[i] < *min) *min = a[i];
+        if (a[i] > *max) *max = a[i];
+    }
+}
+int main()
+{
+    int A[50], n, i, min, max;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &A[i]);
+    minMax(A, n, &min, &max);
+    printf("Minimum = %d\nMaximum = %d\n", min, max);
+    return 0;
+}
+
+// FILE: Assignment_5/SetC_01_add_days_to_date.c
+/*
+ * Assignment 5, Set C, Q1: Accept date (dd, mm, yy). Write a function to add no of days to the date and display the new date. Pass dd, mm and yy to the function using pointers.
+ */
+#include <stdio.h>
+int daysIn(int m, int y)
+{
+    int d[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (m == 2 && ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0))
+        return 29;
+    return d[m - 1];
+}
+void addDays(int *dd, int *mm, int *yy, int n)
+{
+    while (n > 0)
+    {
+        (*dd)++;
+        if (*dd > daysIn(*mm, *yy))
+        {
+            *dd = 1;
+            (*mm)++;
+            if (*mm > 12) { *mm = 1; (*yy)++; }
+        }
+        n--;
+    }
+}
+int main()
+{
+    int dd, mm, yy, n;
+    printf("Enter date (dd mm yyyy): ");
+    scanf("%d %d %d", &dd, &mm, &yy);
+    printf("Enter number of days to add: ");
+    scanf("%d", &n);
+    addDays(&dd, &mm, &yy, n);
+    printf("New date = %02d/%02d/%04d\n", dd, mm, yy);
+    return 0;
+}
+
+// FILE: Assignment_5/SetC_02_flags_function.c
+/*
+ * Assignment 5, Set C, Q2: Write a function which accepts a number and three flags as parameters. If the number is even, set the first flag to 1. If the number is prime, set the second flag to 1. If the number is divisible by 3 or 7, set the third flag to 1. In main, accept an integer and use this function to check if it is even, prime and divisible by 3 or 7. (Hint: pass the addresses of flags to the function)
+ */
+#include <stdio.h>
+void check(int n, int *f1, int *f2, int *f3)
+{
+    int i;
+    *f1 = *f2 = *f3 = 0;
+    if (n % 2 == 0) *f1 = 1;
+    if (n > 1)
+    {
+        *f2 = 1;
+        for (i = 2; i * i <= n; i++)
+            if (n % i == 0) { *f2 = 0; break; }
+    }
+    if (n % 3 == 0 || n % 7 == 0) *f3 = 1;
+}
+int main()
+{
+    int n, even, prime, div;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+    check(n, &even, &prime, &div);
+    printf("Even: %s\n", even ? "Yes" : "No");
+    printf("Prime: %s\n", prime ? "Yes" : "No");
+    printf("Divisible by 3 or 7: %s\n", div ? "Yes" : "No");
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 6
+======================================================================
+// FILE: Assignment_6/SetA_01_malloc_ten_accept_five.c
+/*
+ * Assignment 6, Set A, Q1: Write a C program to dynamically allocate memory for an array of ten integers using malloc, accept five integers from the user, print all the entered integers.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *p, i;
+    p = (int *)malloc(10 * sizeof(int));
+    if (p == NULL)
+    {
+        printf("Memory allocation failed\n");
+        return 1;
+    }
+    printf("Enter 5 integers: ");
+    for (i = 0; i < 5; i++)
+        scanf("%d", p + i);
+    printf("Entered integers: ");
+    for (i = 0; i < 5; i++)
+        printf("%d ", *(p + i));
+    printf("\n");
+    free(p);
+    return 0;
+}
+
+// FILE: Assignment_6/SetA_02_reverse_dynamic.c
+/*
+ * Assignment 6, Set A, Q2: Write a program to accept N integers and store them dynamically, display them in reverse order.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *p, n, i;
+    printf("Enter N: ");
+    scanf("%d", &n);
+    p = (int *)malloc(n * sizeof(int));
+    if (p == NULL) { printf("Memory allocation failed\n"); return 1; }
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", p + i);
+    printf("Reverse order: ");
+    for (i = n - 1; i >= 0; i--)
+        printf("%d ", *(p + i));
+    printf("\n");
+    free(p);
+    return 0;
+}
+
+// FILE: Assignment_6/SetA_03_calloc_zero_init.c
+/*
+ * Assignment 6, Set A, Q3: Write a program to allocate memory dynamically for n integers such that the memory is initialized to 0. And display it.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *p, n, i;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    p = (int *)calloc(n, sizeof(int));
+    if (p == NULL) { printf("Memory allocation failed\n"); return 1; }
+    printf("Memory initialized to: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", p[i]);
+    printf("\n");
+    free(p);
+    return 0;
+}
+
+// FILE: Assignment_6/SetB_01_max_dynamic.c
+/*
+ * Assignment 6, Set B, Q1: Accept N integers in an array using dynamic memory allocation. Find maximum from them and display.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *p, n, i, max;
+    printf("Enter N: ");
+    scanf("%d", &n);
+    p = (int *)malloc(n * sizeof(int));
+    if (p == NULL) { printf("Memory allocation failed\n"); return 1; }
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", p + i);
+    max = p[0];
+    for (i = 1; i < n; i++)
+        if (p[i] > max) max = p[i];
+    printf("Maximum = %d\n", max);
+    free(p);
+    return 0;
+}
+
+// FILE: Assignment_6/SetB_02_nonzero_copy_sum_avg.c
+/*
+ * Assignment 6, Set B, Q2: Accept n integers in an array. Copy only the non-zero elements to another array (using dynamic memory allocation). Calculate the sum and average of non-zero elements.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *a, *b, n, i, k = 0, sum = 0;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    a = (int *)malloc(n * sizeof(int));
+    b = (int *)malloc(n * sizeof(int));
+    if (a == NULL || b == NULL) { printf("Memory allocation failed\n"); return 1; }
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", a + i);
+        if (a[i] != 0)
+        {
+            b[k++] = a[i];
+            sum += a[i];
+        }
+    }
+    printf("Non-zero elements: ");
+    for (i = 0; i < k; i++)
+        printf("%d ", b[i]);
+    printf("\n");
+    if (k > 0)
+        printf("Sum = %d, Average = %.2f\n", sum, (float)sum / k);
+    else
+        printf("No non-zero elements\n");
+    free(a);
+    free(b);
+    return 0;
+}
+
+// FILE: Assignment_6/SetB_03_sum_dynamic.c
+/*
+ * Assignment 6, Set B, Q3: Accept n integers in an array. Calculate the sum of array elements (using dynamic memory allocation).
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int *p, n, i, sum = 0;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    p = (int *)malloc(n * sizeof(int));
+    if (p == NULL) { printf("Memory allocation failed\n"); return 1; }
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", p + i);
+        sum += p[i];
+    }
+    printf("Sum = %d\n", sum);
+    free(p);
+    return 0;
+}
+
+// FILE: Assignment_6/SetC_01_matrix_column_sum_array_of_pointers.c
+/*
+ * Assignment 6, Set C, Q1: Accept a matrix of order m X n (use dynamic memory allocation and array of pointers concept). Display column wise sum of elements.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+int main()
+{
+    int **a, m, n, i, j, sum;
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+    a = (int **)malloc(m * sizeof(int *));
+    for (i = 0; i < m; i++)
+        a[i] = (int *)malloc(n * sizeof(int));
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < m; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+    for (j = 0; j < n; j++)
+    {
+        sum = 0;
+        for (i = 0; i < m; i++)
+            sum += a[i][j];
+        printf("Sum of column %d = %d\n", j + 1, sum);
+    }
+    for (i = 0; i < m; i++)
+        free(a[i]);
+    free(a);
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 7
+======================================================================
+// FILE: Assignment_7/SetA_01_strcpy_strlen.c
+/*
+ * Assignment 7, Set A, Q1: Write a program to read a string and copy it to another string and display copied string and the length of copied string. (Use built in functions)
+ */
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char s1[100], s2[100];
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s1);
+    strcpy(s2, s1);
+    printf("Copied string: %s\n", s2);
+    printf("Length of copied string: %lu\n", (unsigned long)strlen(s2));
+    return 0;
+}
+
+// FILE: Assignment_7/SetA_02_strcmp_concat.c
+/*
+ * Assignment 7, Set A, Q2: Write a program to read two strings. If first string is greater than second then concatenate second to first and display concatenated string; if first string is smaller than second then concatenate first to second; otherwise display length of string. (use strcmp)
+ */
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char s1[200], s2[200];
+    int r;
+    printf("Enter first string: ");
+    scanf(" %[^\n]", s1);
+    printf("Enter second string: ");
+    scanf(" %[^\n]", s2);
+    r = strcmp(s1, s2);
+    if (r > 0)
+    {
+        strcat(s1, s2);
+        printf("Concatenated string: %s\n", s1);
+    }
+    else if (r < 0)
+    {
+        strcat(s2, s1);
+        printf("Concatenated string: %s\n", s2);
+    }
+    else
+        printf("Strings are equal, length = %lu\n", (unsigned long)strlen(s1));
+    return 0;
+}
+
+// FILE: Assignment_7/SetA_03_strchr_search_char.c
+/*
+ * Assignment 7, Set A, Q3: Write a program to read a string and one character. Check whether given character is present in the given string or not? (Hint: use strchr or strrchr)
+ */
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char s[100], ch;
+    char *p;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+    p = strchr(s, ch);
+    if (p != NULL)
+        printf("'%c' is present at position %ld\n", ch, (long)(p - s) + 1);
+    else
+        printf("'%c' is not present in the string\n", ch);
+    return 0;
+}
+
+// FILE: Assignment_7/SetB_01_alter_sentence.c
+/*
+ * Assignment 7, Set B, Q1: Write a program which accepts a sentence from the user and alters it as follows: every space is replaced by *, case of all alphabets is reversed, digits are replaced by ?.
+ */
+#include <stdio.h>
+#include <ctype.h>
+int main()
+{
+    char s[200];
+    int i;
+    printf("Enter a sentence: ");
+    scanf(" %[^\n]", s);
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        if (s[i] == ' ')        s[i] = '*';
+        else if (isupper(s[i])) s[i] = tolower(s[i]);
+        else if (islower(s[i])) s[i] = toupper(s[i]);
+        else if (isdigit(s[i])) s[i] = '?';
+    }
+    printf("Altered sentence: %s\n", s);
+    return 0;
+}
+
+// FILE: Assignment_7/SetB_02_reverse_string_no_function.c
+/*
+ * Assignment 7, Set B, Q2: Write a program which accepts a string from the user. Find and display reverse of it. (Don't use any function).
+ */
+#include <stdio.h>
+int main()
+{
+    char s[100];
+    int i, len = 0;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    while (s[len] != '\0')
+        len++;
+    printf("Reverse string: ");
+    for (i = len - 1; i >= 0; i--)
+        printf("%c", s[i]);
+    printf("\n");
+    return 0;
+}
+
+// FILE: Assignment_7/SetB_03_string_menu_std_functions.c
+/*
+ * Assignment 7, Set B, Q3: Write a menu driven program to perform the following operations on strings using standard library functions: 1. Length 2. Copy 3. Concatenation 4. Compare
+ */
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char s1[200], s2[200];
+    int ch, r;
+    do
+    {
+        printf("\n1. Length\n2. Copy\n3. Concatenation\n4. Compare\n5. Exit\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+        case 1:
+            printf("Enter a string: ");
+            scanf(" %[^\n]", s1);
+            printf("Length = %lu\n", (unsigned long)strlen(s1));
+            break;
+        case 2:
+            printf("Enter a string: ");
+            scanf(" %[^\n]", s1);
+            strcpy(s2, s1);
+            printf("Copied string = %s\n", s2);
+            break;
+        case 3:
+            printf("Enter first string: ");
+            scanf(" %[^\n]", s1);
+            printf("Enter second string: ");
+            scanf(" %[^\n]", s2);
+            strcat(s1, s2);
+            printf("Concatenated string = %s\n", s1);
+            break;
+        case 4:
+            printf("Enter first string: ");
+            scanf(" %[^\n]", s1);
+            printf("Enter second string: ");
+            scanf(" %[^\n]", s2);
+            r = strcmp(s1, s2);
+            if (r == 0)     printf("Strings are equal\n");
+            else if (r > 0) printf("First string is greater\n");
+            else            printf("First string is smaller\n");
+            break;
+        case 5:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+        }
+    } while (ch != 5);
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 8
+======================================================================
+// FILE: Assignment_8/SetA_01_string_length_udf.c
+/*
+ * Assignment 8, Set A, Q1: Write a program to accept a string and find its length using user defined function. (Don't use library functions)
+ */
+#include <stdio.h>
+int length(char s[])
+{
+    int i = 0;
+    while (s[i] != '\0')
+        i++;
+    return i;
+}
+int main()
+{
+    char s[100];
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    printf("Length = %d\n", length(s));
+    return 0;
+}
+
+// FILE: Assignment_8/SetA_02_count_vowels.c
+/*
+ * Assignment 8, Set A, Q2: Write a program to find the number of vowels in a string.
+ */
+#include <stdio.h>
+int main()
+{
+    char s[100];
+    int i, count = 0;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        switch (s[i])
+        {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+        case 'A': case 'E': case 'I': case 'O': case 'U':
+            count++;
+        }
+    }
+    printf("Number of vowels = %d\n", count);
+    return 0;
+}
+
+// FILE: Assignment_8/SetA_03_uppercase_function_pointers.c
+/*
+ * Assignment 8, Set A, Q3: Write a function that takes a string as parameter and returns the same string in uppercase (use pointers). Accept this string in main and display converted string in main only.
+ */
+#include <stdio.h>
+char *toUpper(char *s)
+{
+    char *p = s;
+    while (*p != '\0')
+    {
+        if (*p >= 'a' && *p <= 'z')
+            *p = *p - 32;
+        p++;
+    }
+    return s;
+}
+int main()
+{
+    char s[100];
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    printf("Uppercase string: %s\n", toUpper(s));
+    return 0;
+}
+
+// FILE: Assignment_8/SetB_01_compare_strings_pointers.c
+/*
+ * Assignment 8, Set B, Q1: Write a program to compare two strings using pointers (Don't use library functions).
+ */
+#include <stdio.h>
+int main()
+{
+    char s1[100], s2[100];
+    char *p, *q;
+    printf("Enter first string: ");
+    scanf(" %[^\n]", s1);
+    printf("Enter second string: ");
+    scanf(" %[^\n]", s2);
+    p = s1;
+    q = s2;
+    while (*p != '\0' && *q != '\0' && *p == *q)
+    {
+        p++;
+        q++;
+    }
+    if (*p == *q)      printf("Strings are equal\n");
+    else if (*p > *q)  printf("First string is greater\n");
+    else               printf("First string is smaller\n");
+    return 0;
+}
+
+// FILE: Assignment_8/SetB_02_palindrome_string.c
+/*
+ * Assignment 8, Set B, Q2: Write a program to accept a string and check whether string is palindrome or not.
+ */
+#include <stdio.h>
+int main()
+{
+    char s[100];
+    int i, j, len = 0, flag = 1;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    while (s[len] != '\0')
+        len++;
+    for (i = 0, j = len - 1; i < j; i++, j--)
+        if (s[i] != s[j]) { flag = 0; break; }
+    if (flag) printf("\"%s\" is a palindrome\n", s);
+    else      printf("\"%s\" is not a palindrome\n", s);
+    return 0;
+}
+
+// FILE: Assignment_8/SetB_03_char_occurrence_function.c
+/*
+ * Assignment 8, Set B, Q3: Write a program that will accept a string and character to search. The program will call a function, which will find occurrence of given character in the string. Display this count in main() function.
+ */
+#include <stdio.h>
+int occurrence(char s[], char ch)
+{
+    int i, count = 0;
+    for (i = 0; s[i] != '\0'; i++)
+        if (s[i] == ch) count++;
+    return count;
+}
+int main()
+{
+    char s[100], ch;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    printf("Enter character to search: ");
+    scanf(" %c", &ch);
+    printf("'%c' occurs %d times\n", ch, occurrence(s, ch));
+    return 0;
+}
+
+// FILE: Assignment_8/SetC_01_string_menu_udf.c
+/*
+ * Assignment 8, Set C, Q1: Write a menu driven program to perform following operations on strings till user selects exit (user defined functions): 1. Copy 2. Concatenate 3. Length 4. Reverse
+ */
+#include <stdio.h>
+void copy(char d[], char s[])
+{
+    int i = 0;
+    while ((d[i] = s[i]) != '\0')
+        i++;
+}
+void concat(char d[], char s[])
+{
+    int i = 0, j = 0;
+    while (d[i] != '\0')
+        i++;
+    while ((d[i++] = s[j++]) != '\0')
+        ;
+}
+int length(char s[])
+{
+    int i = 0;
+    while (s[i] != '\0')
+        i++;
+    return i;
+}
+void reverse(char s[])
+{
+    int i = 0, j = length(s) - 1;
+    char t;
+    while (i < j)
+    {
+        t = s[i];
+        s[i] = s[j];
+        s[j] = t;
+        i++;
+        j--;
+    }
+}
+int main()
+{
+    char s1[200], s2[200];
+    int ch;
+    do
+    {
+        printf("\n1. Copy\n2. Concatenate\n3. Length\n4. Reverse\n5. Exit\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+        case 1:
+            printf("Enter a string: ");
+            scanf(" %[^\n]", s1);
+            copy(s2, s1);
+            printf("Copied string = %s\n", s2);
+            break;
+        case 2:
+            printf("Enter first string: ");
+            scanf(" %[^\n]", s1);
+            printf("Enter second string: ");
+            scanf(" %[^\n]", s2);
+            concat(s1, s2);
+            printf("Concatenated string = %s\n", s1);
+            break;
+        case 3:
+            printf("Enter a string: ");
+            scanf(" %[^\n]", s1);
+            printf("Length = %d\n", length(s1));
+            break;
+        case 4:
+            printf("Enter a string: ");
+            scanf(" %[^\n]", s1);
+            reverse(s1);
+            printf("Reversed string = %s\n", s1);
+            break;
+        case 5:
+            printf("Exiting...\n");
+            break;
+        default:
+            printf("Invalid choice\n");
+        }
+    } while (ch != 5);
+    return 0;
+}
+
+// FILE: Assignment_8/SetC_02_character_frequency.c
+/*
+ * Assignment 8, Set C, Q2: Write a program to count frequency of each character in a string. For example if input string is "This is Monitor" then output should be: Character t occurs 2 times, h occurs 1 times, i occurs 3 times, s occurs 2 times, m occurs 1 times, o occurs 2 times, n occurs 1 times, r occurs 1 times.
+ */
+#include <stdio.h>
+#include <ctype.h>
+int main()
+{
+    char s[100];
+    int i, j, count, seen;
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+    for (i = 0; s[i] != '\0'; i++)
+    {
+        if (s[i] == ' ') continue;
+        seen = 0;
+        for (j = 0; j < i; j++)               /* already counted earlier? */
+            if (tolower(s[j]) == tolower(s[i])) { seen = 1; break; }
+        if (seen) continue;
+        count = 0;
+        for (j = i; s[j] != '\0'; j++)
+            if (tolower(s[j]) == tolower(s[i])) count++;
+        printf("Character %c occurs %d times\n", tolower(s[i]), count);
+    }
+    return 0;
+}
+
+
+======================================================================
+ASSIGNMENT 9
+======================================================================
+// FILE: Assignment_9/SetA_01_employee_structure.c
+/*
+ * Assignment 9, Set A, Q1: Create a structure employee (id, name, salary). Accept details of n employees and display it in summary format.
+ */
+#include <stdio.h>
+struct employee
+{
+    int id;
+    char name[30];
+    float salary;
+};
+int main()
+{
+    struct employee e[50];
+    int n, i;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter id, name and salary of employee %d: ", i + 1);
+        scanf("%d %s %f", &e[i].id, e[i].name, &e[i].salary);
+    }
+    printf("\n%-6s %-20s %10s\n", "ID", "Name", "Salary");
+    for (i = 0; i < n; i++)
+        printf("%-6d %-20s %10.2f\n", e[i].id, e[i].name, e[i].salary);
+    return 0;
+}
+
+// FILE: Assignment_9/SetA_02_nested_structure_month.c
+/*
+ * Assignment 9, Set A, Q2: Create a structure employee (id, name, joining date (dd, mm, yyyy)). Accept the details for n employees. Accept month and display the details of employee having birthdate in that month. (Hint: Use nested structure)
+ */
+#include <stdio.h>
+struct date
+{
+    int dd, mm, yyyy;
+};
+struct employee
+{
+    int id;
+    char name[30];
+    struct date jd;
+};
+int main()
+{
+    struct employee e[50];
+    int n, i, m, found = 0;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter id, name, date (dd mm yyyy) of employee %d: ", i + 1);
+        scanf("%d %s %d %d %d", &e[i].id, e[i].name, &e[i].jd.dd, &e[i].jd.mm, &e[i].jd.yyyy);
+    }
+    printf("Enter month (1-12): ");
+    scanf("%d", &m);
+    printf("\nEmployees with date in month %d:\n", m);
+    for (i = 0; i < n; i++)
+        if (e[i].jd.mm == m)
+        {
+            printf("%d  %s  %02d/%02d/%04d\n", e[i].id, e[i].name, e[i].jd.dd, e[i].jd.mm, e[i].jd.yyyy);
+            found = 1;
+        }
+    if (!found) printf("No employee found\n");
+    return 0;
+}
+
+// FILE: Assignment_9/SetB_01_bill_of_items.c
+/*
+ * Assignment 9, Set B, Q1: Create a structure item (item number, item name, rate, qty, total). Accept details of n items (calculate total as qty * rate) and display Bill in the format: Sr. No. | Item Name | Rate | Qty | Total, followed by Grand Total.
+ */
+#include <stdio.h>
+struct item
+{
+    int no;
+    char name[30];
+    float rate;
+    int qty;
+    float total;
+};
+int main()
+{
+    struct item it[50];
+    int n, i;
+    float grand = 0;
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter item name, rate and qty of item %d: ", i + 1);
+        it[i].no = i + 1;
+        scanf("%s %f %d", it[i].name, &it[i].rate, &it[i].qty);
+        it[i].total = it[i].qty * it[i].rate;
+        grand += it[i].total;
+    }
+    printf("\n%-8s%-15s%8s%6s%10s\n", "Sr. No.", "Item Name", "Rate", "Qty", "Total");
+    for (i = 0; i < n; i++)
+        printf("%-8d%-15s%8.2f%6d%10.2f\n", it[i].no, it[i].name, it[i].rate, it[i].qty, it[i].total);
+    printf("\nGrand Total : %.2f\n", grand);
+    return 0;
+}
+
+// FILE: Assignment_9/SetB_02_book_structure_function.c
+/*
+ * Assignment 9, Set B, Q2: Create a structure Book detail and display the book details in proper format by passing the structure as function argument.
+ */
+#include <stdio.h>
+struct book
+{
+    int id;
+    char title[50];
+    char author[30];
+    float price;
+};
+void display(struct book b)
+{
+    printf("\n---- Book Details ----\n");
+    printf("Book ID : %d\n", b.id);
+    printf("Title   : %s\n", b.title);
+    printf("Author  : %s\n", b.author);
+    printf("Price   : %.2f\n", b.price);
+}
+int main()
+{
+    struct book b;
+    printf("Enter book id: ");
+    scanf("%d", &b.id);
+    printf("Enter title: ");
+    scanf(" %[^\n]", b.title);
+    printf("Enter author: ");
+    scanf(" %[^\n]", b.author);
+    printf("Enter price: ");
+    scanf("%f", &b.price);
+    display(b);
+    return 0;
+}
+
+// FILE: Assignment_9/SetC_01_array_of_structure_address.c
+/*
+ * Assignment 9, Set C, Q1: Write a program to declare structure employee having data member name, street, city. Accept data for three employees and display it. (Hint: Array of structure)
+ */
+#include <stdio.h>
+struct employee
+{
+    char name[30];
+    char street[30];
+    char city[30];
+};
+int main()
+{
+    struct employee e[3];
+    int i;
+    for (i = 0; i < 3; i++)
+    {
+        printf("Enter details of employee %d\n", i + 1);
+        printf("Name: ");
+        scanf(" %[^\n]", e[i].name);
+        printf("Street: ");
+        scanf(" %[^\n]", e[i].street);
+        printf("City: ");
+        scanf(" %[^\n]", e[i].city);
+    }
+    printf("\n%-20s %-20s %-15s\n", "Name", "Street", "City");
+    for (i = 0; i < 3; i++)
+        printf("%-20s %-20s %-15s\n", e[i].name, e[i].street, e[i].city);
+    return 0;
+}
+
+// FILE: Assignment_9/SetC_02_nested_structure_month.c
+/*
+ * Assignment 9, Set C, Q2: Create a structure employee (id, name, joining date (dd, mm, yyyy)). Accept the details for n employees. Accept month and display the details of employee having birthdate in that month. (Hint: Use nested structure)
+ * (Same question as Set A Q2.)
+ */
+#include <stdio.h>
+struct date
+{
+    int dd, mm, yyyy;
+};
+struct employee
+{
+    int id;
+    char name[30];
+    struct date jd;
+};
+int main()
+{
+    struct employee e[50];
+    int n, i, m, found = 0;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter id, name, date (dd mm yyyy) of employee %d: ", i + 1);
+        scanf("%d %s %d %d %d", &e[i].id, e[i].name, &e[i].jd.dd, &e[i].jd.mm, &e[i].jd.yyyy);
+    }
+    printf("Enter month (1-12): ");
+    scanf("%d", &m);
+    printf("\nEmployees with date in month %d:\n", m);
+    for (i = 0; i < n; i++)
+        if (e[i].jd.mm == m)
+        {
+            printf("%d  %s  %02d/%02d/%04d\n", e[i].id, e[i].name, e[i].jd.dd, e[i].jd.mm, e[i].jd.yyyy);
+            found = 1;
+        }
+    if (!found) printf("No employee found\n");
+    return 0;
+}
+
