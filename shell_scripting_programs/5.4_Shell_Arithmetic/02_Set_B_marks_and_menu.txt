@@ -1,0 +1,66 @@
+EXERCISE 5.4 – SHELL ARITHMETIC
+SET B (Workbook page 15)
+
+QUESTION 1
+Accept marks of three subjects and calculate total marks, average marks, percentage and pass/fail.
+
+ANSWER – marks_result.sh
+    #!/bin/bash
+    echo "Enter marks of three subjects (each out of 100):"
+    read a
+    read b
+    read c
+
+    total=$((a + b + c))
+    average=$((total / 3))
+    percentage=$((total * 100 / 300))
+
+    echo "Total marks: $total"
+    echo "Average: $average"
+    echo "Percentage: $percentage%"
+
+    if [ "$a" -ge 35 ] && [ "$b" -ge 35 ] && [ "$c" -ge 35 ]
+    then
+        echo "Result: PASS"
+    else
+        echo "Result: FAIL"
+    fi
+
+ASSUMPTION
+Each subject is out of 100 and 35 is the passing mark. The workbook does not specify the pass threshold; confirm your college's rule. Average and percentage are shown as integer values by this basic Bash arithmetic script.
+
+QUESTION 2
+Create a menu-driven shell script with options:
+1. Display current date and time
+2. Display current directory
+3. Display logged-in user
+4. Display files in current directory
+5. Display system information
+6. Exit
+
+ANSWER – menu.sh
+    #!/bin/bash
+    while true
+    do
+        echo "--------------------------"
+        echo "          MENU"
+        echo "--------------------------"
+        echo "1. Current date and time"
+        echo "2. Current directory"
+        echo "3. Logged-in user"
+        echo "4. Files in current directory"
+        echo "5. System information"
+        echo "6. Exit"
+        echo "Enter your choice:"
+        read choice
+
+        case "$choice" in
+            1) date ;;
+            2) pwd ;;
+            3) whoami ;;
+            4) ls ;;
+            5) uname -a ;;
+            6) echo "Exiting."; exit 0 ;;
+            *) echo "Invalid choice." ;;
+        esac
+    done

@@ -1,0 +1,34 @@
+EXERCISE 2 – USING VI EDITOR
+SET A (Workbook page 6)
+
+QUESTION 1
+Create a file at least 25 lines long using vi editor input commands a and i. Also try replace mode by examining the toggle feature of the i character.
+
+ANSWER
+1. Open a file:
+       vi practice1.txt
+2. Press i to insert before the cursor.
+3. Type at least 25 lines of text.
+4. Press Esc to return to Normal mode.
+5. Move the cursor to a suitable position and press a to append after the cursor.
+6. Type additional text and press Esc.
+7. Press R to enter overprint/replace mode; type replacement text.
+8. Press Esc.
+9. Save and quit:
+       :wq
+
+QUESTION 2
+Create another file at least 25 lines long using a and i, and try search commands on the file.
+
+ANSWER
+1. Open:
+       vi practice2.txt
+2. Use i and a to enter at least 25 lines.
+3. Press Esc.
+4. Search forward:
+       /word
+5. Search backward:
+       ?word
+6. Press n to repeat the last search.
+7. Press N to repeat it in the reverse direction.
+8. Save and quit with :wq.

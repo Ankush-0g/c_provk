@@ -1,0 +1,88 @@
+EXERCISE 5.3 – SHELL PROGRAMMING USING CONTROL STRUCTURE
+SET A (Workbook page 14)
+
+QUESTION 1
+Write a shell script which prints the file name followed by the first line of each file in the current directory.
+
+ANSWER – first_lines.sh
+    #!/bin/bash
+    for file in *
+    do
+        if [ -f "$file" ]
+        then
+            echo "File name: $file"
+            head -1 "$file"
+        fi
+    done
+
+QUESTION 2
+Write a shell script which checks if any of the strings in the output of the date command are present in the directory listing.
+
+ANSWER – date_directory_match.sh
+    #!/bin/bash
+    date_text=$(date)
+
+    for word in $date_text
+    do
+        if ls -1 | grep -Fq -- "$word"
+        then
+            echo "Found in directory listing: $word"
+        fi
+    done
+
+EXPLANATION
+The script splits the date output into words and checks each word against directory entry names. It prints only matches. If the workbook expects a different interpretation of “strings”, confirm the intended string with the instructor.
+
+QUESTION 3
+Accept directory names until a valid directory name is given. Display an appropriate message if the directory is not present.
+
+ANSWER – valid_directory.sh
+    #!/bin/bash
+    while true
+    do
+        echo "Enter directory name:"
+        read dir
+
+        if [ -d "$dir" ]
+        then
+            echo "Valid directory: $dir"
+            break
+        else
+            echo "Directory not present. Try again."
+        fi
+    done
+
+QUESTION 4
+Print how many files and how many directories are present in the current directory.
+
+ANSWER – count_items.sh
+    #!/bin/bash
+    files=0
+    dirs=0
+
+    for item in *
+    do
+        if [ -f "$item" ]
+        then
+            files=$((files + 1))
+        elif [ -d "$item" ]
+        then
+            dirs=$((dirs + 1))
+        fi
+    done
+
+    echo "Number of files: $files"
+    echo "Number of directories: $dirs"
+
+QUESTION 5
+Accept a number and display its multiplication table.
+
+ANSWER – multiplication_table.sh
+    #!/bin/bash
+    echo "Enter a number:"
+    read num
+
+    for i in {1..10}
+    do
+        echo "$num x $i = $((num * i))"
+    done

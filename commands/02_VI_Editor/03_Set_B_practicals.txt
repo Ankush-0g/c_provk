@@ -1,0 +1,28 @@
+EXERCISE 2 – USING VI EDITOR
+SET B (Workbook pages 6–7)
+
+QUESTION 1
+Create a five-line file and execute ^U, ^B, o, O, n, N and dw. Describe the result.
+
+ANSWER
+Open a file with `vi five.txt` and create five lines. Press Esc before testing:
+- Ctrl+U: scroll/move up half a screen.
+- Ctrl+B: move back one full screen.
+- o: open a new line below and enter Insert mode.
+- O: open a new line above and enter Insert mode.
+- n: repeat the previous search in the same direction.
+- N: repeat the previous search in the opposite direction.
+- dw: delete from the cursor to the end of the current word.
+For n and N, first perform a search such as /Linux.
+
+QUESTION 2
+Create a five-line file and execute cc, D, C, s, S, r<char> and R. Describe the result.
+
+ANSWER
+- cc: change the entire current line.
+- D: delete from cursor to end of line.
+- C: change from cursor to end of line.
+- s: substitute the character under the cursor and enter Insert mode.
+- S: substitute/change the entire line.
+- r<char>: replace the character under cursor with the character typed next.
+- R: enter replace/overprint mode until Esc is pressed.

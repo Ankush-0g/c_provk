@@ -1,0 +1,48 @@
+EXERCISE 6 – PROCESS MANAGEMENT AND JOB CONTROL
+SET A (Workbook page 16)
+
+QUESTION 1
+Run a long-running command in the background.
+ANSWER
+    sleep 100 &
+The ampersand (&) starts the command as a background job. The shell prints a job number and process ID.
+
+QUESTION 2
+Use jobs to display active jobs.
+ANSWER
+    jobs
+Displays jobs known to the current shell.
+
+QUESTION 3
+Suspend a foreground process and resume it in the background.
+ANSWER
+    sleep 100
+Press Ctrl+Z to suspend it, then type:
+    bg
+bg resumes the suspended job in the background.
+
+QUESTION 4
+Move a background job back to the foreground.
+ANSWER
+    fg
+Brings the current job to the foreground. To select a specific job:
+    fg %1
+
+QUESTION 5
+Terminate a selected background job and verify it has stopped.
+ANSWER
+    sleep 100 &
+    jobs
+    kill %1
+    jobs
+%1 refers to job number 1 in the current shell. The final jobs output should show that the job has terminated or no longer be listed.
+
+IMPORTANT TERMS
+- Foreground: command occupies the terminal until it finishes or is suspended.
+- Background: command runs without keeping the shell occupied.
+- Ctrl+C: sends an interrupt to the foreground process.
+- Ctrl+Z: suspends the foreground process.
+- jobs: lists shell jobs.
+- bg: resumes a stopped job in the background.
+- fg: resumes/brings a job to the foreground.
+- kill: sends a signal to a process or job.

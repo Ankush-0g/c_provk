@@ -1,0 +1,65 @@
+EXERCISE 4 – FILTERS
+SET A: CUT AND GREP (Workbook page 10)
+
+QUESTION 1
+Create students.csv containing at least 30 student records. The workbook provides these sample records:
+    101,Amit,MCA,78
+    102,Riya,MCA,91
+    103,Rahul,MBA,65
+    104,Sneha,MCA,88
+    105,Neha,MSc,72
+Continue the same comma-separated format until there are at least 30 records. For the examples below, the five printed sample rows are used.
+
+ANSWER – CREATE SAMPLE FILE
+    cat > students.csv
+Enter the records above and press Ctrl+D.
+
+QUESTION 2 – Use cut to display only student names.
+ANSWER
+    cut -d',' -f2 students.csv
+-d',' sets comma as delimiter; -f2 selects field 2.
+
+QUESTION 3 – Display only courses.
+ANSWER
+    cut -d',' -f3 students.csv
+
+QUESTION 4 – Display only marks.
+ANSWER
+    cut -d',' -f4 students.csv
+
+QUESTION 5 – Display Roll No + Name.
+ANSWER
+    cut -d',' -f1,2 students.csv
+
+QUESTION 6 – Display Name + Marks.
+ANSWER
+    cut -d',' -f2,4 students.csv
+
+QUESTION 7 – Display all MCA students.
+ANSWER
+    grep 'MCA' students.csv
+
+QUESTION 8 – Display all MBA students.
+ANSWER
+    grep 'MBA' students.csv
+
+QUESTION 9 – Find students whose names start with A.
+ANSWER
+    grep '^[0-9]*,A' students.csv
+This matches a numeric roll number followed by a comma and a name beginning with A.
+
+QUESTION 10 – Find students with marks containing 8 in the marks field.
+ANSWER
+    grep ',[0-9]*8[0-9]*$' students.csv
+This selects rows whose final comma-separated field contains digit 8.
+
+QUESTION 11 – Count MCA students.
+ANSWER
+    grep -c 'MCA' students.csv
+
+QUESTION 12 – Explain useful grep options.
+ANSWER
+    grep -i 'mca' students.csv   case-insensitive search (option is lowercase i)
+    grep -c 'MCA' students.csv   count matching lines
+    grep -v 'MCA' students.csv   display non-matching lines
+    grep -n 'MCA' students.csv   display matching line numbers

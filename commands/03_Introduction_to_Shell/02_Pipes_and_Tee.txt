@@ -1,0 +1,43 @@
+EXERCISE 3 – INTRODUCTION TO SHELL
+TOPIC 2: PIPES & TEE (Workbook pages 8–9)
+
+QUESTION 1 – SET A: Count entries in a directory using a pipe.
+ANSWER
+    ls -1 | wc -l
+ls -1 lists one entry per line; the pipe sends that output to wc -l.
+
+QUESTION 2 – SET A: Find lines containing a word and count them.
+ANSWER
+    grep "Linux" notes.txt | wc -l
+grep selects matching lines; wc -l counts those lines.
+
+QUESTION 3 – SET A: Display a command's output in sorted order using a pipe.
+ANSWER
+    ls -1 | sort
+Lists entries and sorts the output.
+
+QUESTION 4 – SET A: Use tee to display output and save it to a file.
+ANSWER
+    ls | tee listing.txt
+tee sends the output both to the terminal and listing.txt.
+
+QUESTION 5 – SET B: List files, filter a file type, sort and display the result.
+ANSWER
+    ls -1 | grep '\.txt$' | sort
+The grep pattern selects names ending in .txt; sort arranges them alphabetically.
+
+QUESTION 6 – SET B: Identify frequently occurring words in a text file.
+ANSWER
+    tr -s '[:space:]' '\n' < notes.txt | grep -v '^$' | sort | uniq -c | sort -nr
+tr puts whitespace-separated words on separate lines; grep removes blank lines; sort groups equal words; uniq -c counts them; sort -nr puts highest counts first.
+This simple version is case-sensitive and punctuation remains attached to words.
+
+QUESTION 7 – SET B: Find ERROR entries in a log and count them.
+ANSWER
+    grep "ERROR" application.log | wc -l
+Displays the number of lines containing ERROR.
+
+QUESTION 8 – SET B: Use tee to save an intermediate pipeline result.
+ANSWER
+    cat names.txt | tee intermediate.txt | sort
+tee saves the unsorted input to intermediate.txt and passes the same data to sort for display.

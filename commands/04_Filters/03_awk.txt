@@ -1,0 +1,51 @@
+EXERCISE 4 – FILTERS
+SET B: AWK (Workbook page 11)
+
+QUESTION 1
+Using awk on students.csv, display only student names.
+ANSWER
+    awk -F',' '{print $2}' students.csv
+
+QUESTION 2
+Display name and marks.
+ANSWER
+    awk -F',' '{print $2, $4}' students.csv
+
+QUESTION 3
+Display MCA students.
+ANSWER
+    awk -F',' '$3 == "MCA" {print $0}' students.csv
+
+QUESTION 4
+Display students scoring above 80.
+ANSWER
+    awk -F',' '$4 > 80 {print $0}' students.csv
+
+QUESTION 5
+Count the number of students.
+ANSWER
+    awk 'END {print NR}' students.csv
+NR is the total number of input records/lines. If a header is added, this count includes the header.
+
+QUESTION 6
+Calculate total marks.
+ANSWER
+    awk -F',' '{sum += $4} END {print sum}' students.csv
+
+QUESTION 7
+Calculate average marks.
+ANSWER
+    awk -F',' '{sum += $4} END {if (NR>0) print sum/NR}' students.csv
+
+QUESTION 8
+Find the highest mark.
+ANSWER
+    awk -F',' 'NR==1 || $4>max {max=$4} END {print max}' students.csv
+
+QUESTION 9
+Find the lowest mark.
+ANSWER
+    awk -F',' 'NR==1 || $4<min {min=$4} END {print min}' students.csv
+
+NOTE
+These commands assume every line has four comma-separated fields and that the file has no header row, matching the sample format in the workbook.

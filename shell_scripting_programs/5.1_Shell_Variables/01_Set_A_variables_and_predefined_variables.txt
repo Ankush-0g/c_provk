@@ -1,0 +1,57 @@
+EXERCISE 5.1 – SHELL VARIABLES & PREDEFINED VARIABLES
+SET A (Workbook page 12)
+
+QUESTION 1
+Create variables for name, course, semester and college and display them.
+
+ANSWER
+    #!/bin/bash
+    name="Amit"
+    course="MCA"
+    semester="First"
+    college="ABC College"
+
+    echo "Name: $name"
+    echo "Course: $course"
+    echo "Semester: $semester"
+    echo "College: $college"
+
+EXPLANATION
+Assign values with name=value (no spaces around =). Use $name to read the value.
+
+QUESTION 2
+Display the values of predefined variables HOME, USER, SHELL, PATH and PWD.
+
+ANSWER
+    #!/bin/bash
+    echo "HOME: $HOME"
+    echo "USER: $USER"
+    echo "SHELL: $SHELL"
+    echo "PATH: $PATH"
+    echo "PWD: $PWD"
+
+QUESTION 3
+Execute successful and unsuccessful commands and display $?.
+
+ANSWER
+    #!/bin/bash
+    echo "Testing a successful command"
+    echo "Hello Linux"
+    echo "Exit status: $?"
+
+    echo "Testing an unsuccessful command"
+    command_that_does_not_exist
+    echo "Exit status: $?"
+
+EXPLANATION
+$? stores the exit status of the most recently executed command. Conventionally, 0 means success; a non-zero value means failure. The second status line reports the failed command's status (commonly 127 for command not found).
+
+QUESTION 4
+Create a variable and modify its value during the session.
+
+ANSWER
+    #!/bin/bash
+    name="Amit"
+    echo "Old value: $name"
+    name="Rahul"
+    echo "New value: $name"

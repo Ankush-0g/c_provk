@@ -1,0 +1,96 @@
+EXERCISE 2 – USING VI EDITOR
+COMMAND REFERENCE (Workbook pages 5–6)
+
+QUESTION 1
+What is the vi editor, and how do you open or create a file?
+ANSWER
+vi is a terminal text editor. Open or create a file with:
+    vi filename
+To recover a file after a crash, the workbook lists:
+    vi -r filename
+
+QUESTION 2
+Explain the cursor movement commands.
+ANSWER
+    h       move left
+    j       move down
+    k       move up
+    l       move right
+    Enter   move down to the first non-blank character (as described in the workbook)
+    0       beginning of line
+    $       end of line
+
+QUESTION 3
+Explain screen control commands.
+ANSWER
+    Ctrl+U  move up half a page
+    Ctrl+D  move down half a page
+    Ctrl+B  move up one full page
+    Ctrl+F  move down one full page
+    Ctrl+L  redraw/reprint the screen
+
+QUESTION 4
+Explain character input commands.
+ANSWER
+    a       append after cursor
+    A       append at end of line
+    i       insert before cursor
+    I       insert before first non-blank character
+    o       open a line below current line
+    O       open a line above current line
+
+QUESTION 5
+Explain delete and change commands.
+ANSWER
+    dd      delete current line
+    cc      change current line
+    D       delete from cursor to end of line
+    C       change from cursor to end of line
+    x       delete character under cursor
+    s       substitute/change character
+    S       change entire line
+    r<char> replace current character with the typed character
+    R       overprint/replace mode
+
+QUESTION 6
+Explain word and generic object commands.
+ANSWER
+    w       move to next word
+    b       move to previous word
+    e       move to end of word
+    dw      delete word
+    cw      change word
+    dobject delete an object/motion range (example: dw)
+    cobject change an object/motion range (example: cw)
+
+QUESTION 7
+Explain search commands.
+ANSWER
+    /string   search forward for string
+    ?string   search backward for string
+    n         repeat last search
+    N         repeat last search in reverse direction
+
+QUESTION 8
+Explain miscellaneous commands.
+ANSWER
+    u       undo previous command
+    U       restore the current line to its earlier state
+    Y       copy current line to temporary buffer
+    Yobject copy an object/motion range
+    p       put copied text after cursor
+    P       put copied text before cursor
+
+QUESTION 9
+Explain save and exit commands.
+ANSWER
+    :w       write/save file
+    :wq      save and quit
+    :q       quit (only if no unsaved changes)
+    :q!      quit without saving
+    :num     go to line number (example :5)
+    ZZ       save and quit
+    :ed-cmd  run the specified ed command (as listed in workbook)
+
+IMPORTANT
+Most vi commands are entered in Normal mode. Press Esc to return to Normal mode before entering commands such as :wq.

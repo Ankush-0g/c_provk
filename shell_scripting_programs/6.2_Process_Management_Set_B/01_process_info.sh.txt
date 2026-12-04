@@ -1,0 +1,38 @@
+EXERCISE 6 – PROCESS MANAGEMENT AND JOB CONTROL
+SET B – QUESTION 1 (Workbook page 16)
+
+QUESTION
+Write a shell script named process_info.sh that displays information about the currently running shell:
+- Current shell PID
+- Current username
+- Current working directory
+- Parent process ID
+- Current shell/process information
+
+Use appropriate variables and commands such as $$, $PPID, $USER, $PWD and $SHELL.
+
+ANSWER – process_info.sh
+    #!/bin/bash
+
+    echo "Current Shell PID: $$"
+    echo "Current Username: $USER"
+    echo "Current Working Directory: $PWD"
+    echo "Parent Process ID: $PPID"
+    echo "Default Shell: $SHELL"
+
+    echo "Current Process Information:"
+    ps -f -p $$
+
+HOW TO CREATE AND RUN
+    nano process_info.sh
+Write the script and save it. Then:
+    chmod +x process_info.sh
+    ./process_info.sh
+
+MEANING
+- $$ is the PID of the current shell/script process.
+- $USER is the username environment variable.
+- $PWD is the current working directory.
+- $PPID is the parent process ID.
+- $SHELL normally identifies the user's configured login shell.
+- ps -f -p $$ displays full-format process information for this script's shell process.

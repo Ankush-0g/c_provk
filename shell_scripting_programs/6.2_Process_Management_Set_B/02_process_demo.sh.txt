@@ -1,0 +1,47 @@
+EXERCISE 6 – PROCESS MANAGEMENT AND JOB CONTROL
+SET B – QUESTION 2 (Workbook page 16)
+
+QUESTION
+Write a shell script named process_demo.sh containing these operations:
+1. Execute sleep 10 in the foreground.
+2. Execute sleep 20 in the background.
+3. Display currently running shell jobs.
+4. Display process information.
+
+The script should demonstrate the difference between sleep 10 and sleep 20 &. Use jobs and ps.
+
+ANSWER – process_demo.sh
+    #!/bin/bash
+
+    echo "Starting sleep 10 in the foreground..."
+    sleep 10
+    echo "Foreground sleep completed."
+
+    echo "Starting sleep 20 in the background..."
+    sleep 20 &
+    bg_pid=$!
+    echo "Background process PID: $bg_pid"
+
+    echo "Current shell jobs:"
+    jobs
+
+    echo "Process information:"
+    ps -f
+
+    echo "Process demonstration completed."
+
+HOW TO CREATE AND RUN
+    nano process_demo.sh
+Save the script, then:
+    chmod +x process_demo.sh
+    ./process_demo.sh
+
+EXPLANATION
+- sleep 10 runs in the foreground; the script waits until it completes.
+- sleep 20 & starts a background job; the script continues immediately.
+- $! stores the PID of the most recently started background process.
+- jobs lists jobs managed by the current shell.
+- ps -f displays process information.
+
+NOTE
+A background job may finish before you inspect it if enough time passes. The script starts sleep 20 after the foreground 10-second wait, so it should normally still be active when jobs is executed.

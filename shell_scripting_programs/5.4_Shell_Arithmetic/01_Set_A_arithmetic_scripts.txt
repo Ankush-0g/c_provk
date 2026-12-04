@@ -1,0 +1,82 @@
+EXERCISE 5.4 – SHELL ARITHMETIC
+SET A (Workbook page 15)
+
+QUESTION 1
+Write a shell script that accepts two numbers as positional parameters and displays addition, subtraction, multiplication, division and remainder.
+
+ANSWER – arithmetic.sh
+    #!/bin/bash
+    a=$1
+    b=$2
+
+    if [ "$#" -ne 2 ]
+    then
+        echo "Usage: $0 number1 number2"
+        exit 1
+    fi
+
+    echo "Addition: $((a + b))"
+    echo "Subtraction: $((a - b))"
+    echo "Multiplication: $((a * b))"
+
+    if [ "$b" -ne 0 ]
+    then
+        echo "Division: $((a / b))"
+        echo "Remainder: $((a % b))"
+    else
+        echo "Division and remainder by zero are not possible."
+    fi
+
+RUN
+    chmod +x arithmetic.sh
+    ./arithmetic.sh 20 5
+
+EXPECTED OUTPUT
+    Addition: 25
+    Subtraction: 15
+    Multiplication: 100
+    Division: 4
+    Remainder: 0
+
+QUESTION 2
+Accept one integer and determine whether it is positive, negative or zero, and whether it is even or odd.
+
+ANSWER – number_check.sh
+    #!/bin/bash
+    echo "Enter an integer:"
+    read num
+
+    if [ "$num" -gt 0 ]
+    then
+        echo "Positive"
+    elif [ "$num" -lt 0 ]
+    then
+        echo "Negative"
+    else
+        echo "Zero"
+    fi
+
+    if [ $((num % 2)) -eq 0 ]
+    then
+        echo "Even"
+    else
+        echo "Odd"
+    fi
+
+QUESTION 3
+Accept a number and print its multiplication table from 1 to 10.
+
+ANSWER – table.sh
+    #!/bin/bash
+    echo "Enter a number:"
+    read num
+
+    i=1
+    while [ "$i" -le 10 ]
+    do
+        echo "$num x $i = $((num * i))"
+        i=$((i + 1))
+    done
+
+NOTE
+Bash arithmetic is integer arithmetic. Division truncates any fractional part.

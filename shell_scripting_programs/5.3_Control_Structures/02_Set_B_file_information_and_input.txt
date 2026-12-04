@@ -1,0 +1,57 @@
+EXERCISE 5.3 – SHELL PROGRAMMING USING CONTROL STRUCTURE
+SET B (Workbook page 14)
+
+QUESTION 1
+Print information about all files in the current directory in this format:
+- Name of file
+- Directory: yes or no
+- Date of last modification
+- Size
+
+ANSWER – file_information.sh
+    #!/bin/bash
+    for item in *
+    do
+        [ -e "$item" ] || continue
+
+        echo "Name of file - $item"
+
+        if [ -d "$item" ]
+        then
+            echo "Directory - Yes"
+        else
+            echo "Directory - No"
+        fi
+
+        echo "Date of last modification - $(stat -c '%y' -- "$item")"
+        echo "Size - $(stat -c '%s' -- "$item") bytes"
+        echo "-----------------------------"
+    done
+
+EXPLANATION
+stat -c %y prints the modification time; stat -c %s prints size in bytes. The loop checks each entry in the current directory.
+
+QUESTION 2
+Accept a name from the user and create a directory by that name. Create a text file in that directory, store data entered by the user until end-of-file, and display the number of characters stored. Stop if the directory name is null.
+
+ANSWER – create_text_directory.sh
+    #!/bin/bash
+    echo "Enter directory name:"
+    read dirname
+
+    if [ -z "$dirname" ]
+    then
+        echo "Directory name cannot be empty."
+        exit 1
+    fi
+
+    mkdir -p -- "$dirname"
+
+    echo "Enter text. Press Ctrl+D when finished:"
+    cat > "$dirname/data.txt"
+
+    echo "Number of characters stored:"
+    wc -m < "$dirname/data.txt"
+
+IMPORTANT
+The workbook text says Ctrl+Z (shown as ^Z). In a Linux terminal, Ctrl+D is the normal end-of-file signal for ending cat input. Ctrl+Z suspends a foreground process; it does not normally finish the input stream.

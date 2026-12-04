@@ -1,0 +1,108 @@
+EXERCISE 5.2 – SCRIPTING
+SET B (Workbook page 13)
+
+QUESTION 1
+Accept an argument string. Display the present working directory if it is current, the parent directory if it is parent, and the contents of the root directory if it is root. Use pwd, cd and ls.
+
+ANSWER – directory_choice.sh
+    #!/bin/bash
+    case "$1" in
+        current)
+            pwd
+            ;;
+        parent)
+            cd .. && pwd
+            ;;
+        root)
+            ls /
+            ;;
+        *)
+            echo "Usage: $0 {current|parent|root}"
+            exit 1
+            ;;
+    esac
+
+RUN
+    chmod +x directory_choice.sh
+    ./directory_choice.sh current
+    ./directory_choice.sh parent
+    ./directory_choice.sh root
+
+QUESTION 2
+Accept an extension such as txt and display the contents of all files with that extension. If no such file exists, give an appropriate message. Use cat, wildcards and ls.
+
+ANSWER – show_extension.sh
+    #!/bin/bash
+    echo "Enter extension without dot (example: txt):"
+    read ext
+
+    found=0
+    for file in *."$ext"
+    do
+        if [ -f "$file" ]
+        then
+            found=1
+            echo "----- $file -----"
+            cat -- "$file"
+        fi
+    done
+
+    if [ "$found" -eq 0 ]
+    then
+        echo "No files with .$ext extension found."
+    fi
+
+QUESTION 3
+Accept an extension such as .txt and move all files with that extension into a directory of the same name. Use mkdir and mv.
+
+ANSWER – move_extension.sh
+    #!/bin/bash
+    ext="$1"
+
+    if [ -z "$ext" ]
+    then
+        echo "Usage: $0 .txt"
+        exit 1
+    fi
+
+    folder="${ext#.}"
+    mkdir -p "$folder"
+    found=0
+
+    for file in *"$ext"
+    do
+        if [ -f "$file" ]
+        then
+            mv -- "$file" "$folder/"
+            found=1
+        fi
+    done
+
+    if [ "$found" -eq 1 ]
+    then
+        echo "Matching files moved to $folder/"
+    else
+        echo "No matching files found."
+    fi
+
+RUN
+    ./move_extension.sh .txt
+
+QUESTION 4
+Accept a file name and display file details if it exists, otherwise display a suitable message. The workbook specifies grep and ls.
+
+ANSWER – file_details.sh
+    #!/bin/bash
+    echo "Enter file name:"
+    read file
+
+    if [ -f "$file" ]
+    then
+        echo "File details:"
+        ls -l -- "$file"
+    else
+        echo "File does not exist."
+    fi
+
+NOTE
+The workbook mentions grep and ls for this task, but grep is not needed to test whether a file exists. The -f test is the direct and reliable check; ls -l displays details.

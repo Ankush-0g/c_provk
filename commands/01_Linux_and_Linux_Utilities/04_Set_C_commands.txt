@@ -1,0 +1,38 @@
+EXERCISE 1 – LINUX & LINUX UTILITIES
+SET C (Workbook page 4)
+
+QUESTION 1
+Display the number of lines containing a given pattern in the first five lines of a file.
+ANSWER
+    head -5 filename | grep -c "pattern"
+head selects the first five lines; grep -c counts matching lines.
+
+QUESTION 2
+Display the calendar of the current month.
+ANSWER
+    cal
+Displays the current month's calendar (if the cal utility is installed).
+
+QUESTION 3
+Store the number of users logged in in a file.
+ANSWER
+    who | wc -l > users.txt
+Counts login sessions shown by who and stores the count in users.txt.
+
+QUESTION 4
+Create a file containing the first three and last three lines of another file.
+ANSWER
+    { head -3 filename; tail -3 filename; } > first_last.txt
+Writes the first three and last three lines to first_last.txt. For a file shorter than six lines, some lines may appear twice.
+
+QUESTION 5
+Create a file containing the word count of each file in the current directory plus a total at the end.
+ANSWER
+    wc -w * > wordcount.txt
+wc prints per-file word counts and a total for suitable files. Be aware that the output file may be included on later runs.
+
+QUESTION 6
+Create a single file containing data from all .txt files in the current directory.
+ANSWER
+    cat ./*.txt > combined.txt
+This combines matching text files. If combined.txt already exists, it may also be included as an input on a later run; keep the output outside the matched set or use a separate directory.

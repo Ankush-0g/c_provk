@@ -1,0 +1,58 @@
+EXERCISE 4 – FILTERS
+SET B: SED (Workbook page 11)
+
+QUESTION 1
+Create config.txt with the following configuration:
+    server=localhost
+    port=8080
+    environment=development
+    debug=true
+    database=testdb
+
+ANSWER – CREATE FILE
+    cat > config.txt
+Type the five lines and press Ctrl+D.
+
+QUESTION 2
+Change localhost to another hostname.
+ANSWER
+    sed 's/localhost/example.com/' config.txt
+Displays the modified text; does not change the original file.
+
+QUESTION 3
+Change the port.
+ANSWER
+    sed 's/8080/9090/' config.txt
+
+QUESTION 4
+Change development to production.
+ANSWER
+    sed 's/development/production/' config.txt
+
+QUESTION 5
+Change debug=true to debug=false.
+ANSWER
+    sed 's/debug=true/debug=false/' config.txt
+
+QUESTION 6
+Delete a selected line (line 3).
+ANSWER
+    sed '3d' config.txt
+The d command deletes line 3 from the output stream.
+
+QUESTION 7
+Add a new configuration line at the end.
+ANSWER
+    sed '$a\username=admin' config.txt
+
+QUESTION 8
+Display only lines containing a keyword such as server.
+ANSWER
+    sed -n '/server/p' config.txt
+-n suppresses automatic printing; p prints matching lines.
+
+QUESTION 9
+Perform substitution without modifying the original file.
+ANSWER
+    sed 's/localhost/192.168.1.10/' config.txt
+By default sed writes changed text to standard output. To save changes in place on GNU/Linux, use `sed -i 's/localhost/192.168.1.10/' config.txt`; this edits the original file.

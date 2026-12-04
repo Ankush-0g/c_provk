@@ -1,0 +1,46 @@
+EXERCISE 5.1 – SHELL VARIABLES & PREDEFINED VARIABLES
+SET B (Workbook page 12)
+
+QUESTION 1
+Create variables containing student information and generate formatted output.
+
+ANSWER
+    #!/bin/bash
+    roll=101
+    name="Rahul"
+    course="MCA"
+    marks=85
+
+    echo "-------------------------"
+    echo "       STUDENT DETAILS"
+    echo "-------------------------"
+    echo "Roll Number: $roll"
+    echo "Name: $name"
+    echo "Course: $course"
+    echo "Marks: $marks"
+    echo "-------------------------"
+
+QUESTION 2
+Create a shell variable, export it, start another shell and investigate whether the variable is available.
+
+ANSWER
+    #!/bin/bash
+    student="Amit"
+    export student
+    bash -c 'echo "Value in child shell: $student"'
+
+EXPLANATION
+An exported variable is placed in the environment inherited by child processes. A normal, unexported shell variable is not automatically inherited.
+
+QUESTION 3
+Create aliases for commonly used commands such as ll.
+
+ANSWER – TYPE IN THE TERMINAL
+    alias ll='ls -l'
+Now run:
+    ll
+To remove the alias:
+    unalias ll
+
+NOTE
+Aliases are normally shell-session settings. To make an alias available in future Bash sessions, add the alias command to ~/.bashrc and reload it with `source ~/.bashrc`.

@@ -1,0 +1,52 @@
+EXERCISE 1 – LINUX & LINUX UTILITIES
+SET A – QUESTION 2 (Workbook pages 3–4)
+
+QUESTION
+Using cat, create college.txt containing at least ten college names and locations (college name, place, pincode). Execute the listed commands, explain their use, and give the expected result.
+
+ANSWER – CREATE THE FILE
+    cat > college.txt
+Example records:
+    Fergusson College,Pune,411004
+    Modern College,Pune,411005
+    COEP,Pune,411001
+    SP College,Pune,411030
+    Garware College,Pune,411004
+    BMCC,Pune,411004
+    DY Patil College,Pimpri,411018
+    MIT College,Pune,411038
+    Sinhgad College,Pune,411041
+    Symbiosis College,Pune,411004
+Press Ctrl+D.
+
+COMMANDS
+1. mkdir s1 s2 s3 s4
+   Creates four directories.
+2. cp college.txt coll
+   Copies college.txt to a new file coll.
+3. cp college.txt coll s1/
+   Copies both files into s1. (The source files are college.txt and coll.)
+4. head -5 coll
+   Displays the first five lines of coll.
+5. grep -n "Pune" college.txt
+   Searches for Pune and displays matching line numbers.
+6. rmdir s3 s4
+   Removes s3 and s4 if they are empty.
+7. cd s1
+   Enters s1.
+8. rm coll
+   Removes coll inside s1.
+9. pwd
+   Displays the current directory path (s1).
+10. cd
+    Returns to home directory.
+11. mv coll xy.txt
+    Renames the home-directory copy coll to xy.txt.
+    Note: This works only if the original coll still exists in the home directory.
+12. rm *.txt
+    Removes all .txt files in the current directory. Use carefully; this is destructive.
+13. ls -a
+    Lists all entries, including hidden files beginning with a dot.
+
+SEQUENCE CLARIFICATION
+The workbook copies coll into s1 and then removes s1/coll. The original coll in the home directory remains, so after cd, mv coll xy.txt can work. If you remove the original instead, the rename command will fail.

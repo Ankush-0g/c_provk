@@ -1,0 +1,106 @@
+EXERCISE 5.2 – SCRIPTING
+SET A (Workbook page 13)
+
+QUESTION 1
+Write a shell script to accept a file name, check if it is a regular file and show its contents using cat.
+
+ANSWER – file_contents.sh
+    #!/bin/bash
+    echo "Enter file name:"
+    read file
+
+    if [ -f "$file" ]
+    then
+        echo "File exists. Contents:"
+        cat "$file"
+    else
+        echo "Regular file does not exist."
+    fi
+
+QUESTION 2
+Accept a file name, check if it is a regular file and display the number of words using wc.
+
+ANSWER – word_count.sh
+    #!/bin/bash
+    echo "Enter file name:"
+    read file
+
+    if [ -f "$file" ]
+    then
+        echo "Number of words:"
+        wc -w < "$file"
+    else
+        echo "Regular file does not exist."
+    fi
+
+QUESTION 3
+Accept a name, check if it is a directory and display its contents using ls.
+
+ANSWER – directory_list.sh
+    #!/bin/bash
+    echo "Enter directory name:"
+    read dir
+
+    if [ -d "$dir" ]
+    then
+        echo "Directory exists. Contents:"
+        ls "$dir"
+    else
+        echo "Directory does not exist."
+    fi
+
+QUESTION 4
+Accept a file name and a pattern, then display lines in which the pattern is present using grep.
+
+ANSWER – search_pattern.sh
+    #!/bin/bash
+    echo "Enter file name:"
+    read file
+    echo "Enter pattern:"
+    read pattern
+
+    if [ -f "$file" ]
+    then
+        grep "$pattern" "$file"
+    else
+        echo "File does not exist."
+    fi
+
+QUESTION 5
+Accept a name and create a copy named name-copy in the same directory using cp.
+
+ANSWER – copy_file.sh
+    #!/bin/bash
+    echo "Enter file name:"
+    read file
+
+    if [ -f "$file" ]
+    then
+        cp -- "$file" "$file-copy"
+        echo "Copy created: $file-copy"
+    else
+        echo "File does not exist."
+    fi
+
+QUESTION 6
+Display Good Morning, Good Afternoon or Good Evening depending on the hour, using date.
+
+ANSWER – greeting.sh
+    #!/bin/bash
+    hour=$(date +%H)
+
+    if [ "$hour" -lt 12 ]
+    then
+        echo "Good Morning"
+    elif [ "$hour" -lt 17 ]
+    then
+        echo "Good afternoon"
+    else
+        echo "Good evening"
+    fi
+
+RUNNING ANY SCRIPT
+    chmod +x scriptname.sh
+    ./scriptname.sh
+Or:
+    bash scriptname.sh

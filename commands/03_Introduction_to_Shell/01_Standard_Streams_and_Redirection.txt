@@ -1,0 +1,66 @@
+EXERCISE 3 – INTRODUCTION TO SHELL
+TOPIC 1: STANDARD STREAMS & I/O REDIRECTION (Workbook page 8)
+
+QUESTION 1
+What are standard streams in Linux?
+ANSWER
+- STDIN (file descriptor 0): standard input, normally the keyboard.
+- STDOUT (file descriptor 1): standard output, normally the terminal.
+- STDERR (file descriptor 2): standard error, normally the terminal.
+
+QUESTION 2 – SET A
+Redirect the output of ls into files.txt.
+ANSWER
+    ls > files.txt
+The > operator creates/overwrites files.txt with standard output.
+
+QUESTION 3 – SET A
+Execute several commands and append their outputs into the same file.
+ANSWER
+    date >> report.txt
+    pwd >> report.txt
+    who >> report.txt
+    ls >> report.txt
+The >> operator appends instead of overwriting.
+
+QUESTION 4 – SET A
+Create a text file and use input redirection with a suitable command to process it.
+ANSWER
+    cat > data.txt
+Type text and press Ctrl+D. Then:
+    wc -w < data.txt
+The < operator takes standard input from data.txt; wc -w counts words.
+
+QUESTION 5 – SET A
+Execute a command that generates an error and redirect the error message to error.txt.
+ANSWER
+    ls /directory_that_does_not_exist 2> error.txt
+The 2> operator redirects STDERR to error.txt.
+
+QUESTION 6 – SET B
+Run a command producing both valid output and an error. Store normal output and errors separately.
+ANSWER
+    ls /home /no_such_directory > output.txt 2> error.txt
+STDOUT goes to output.txt; STDERR goes to error.txt.
+
+QUESTION 7 – SET B
+Redirect both stdout and stderr into one file.
+ANSWER
+    ls /home /no_such_directory > result.txt 2>&1
+First redirect stdout to result.txt, then redirect stderr to the same destination.
+
+QUESTION 8 – SET B
+Use /dev/null to suppress unwanted output and errors.
+ANSWER
+    ls /no_such_directory > /dev/null 2>&1
+Both normal output and error output are discarded.
+
+QUESTION 9 – SET B
+Create a report containing output from at least five commands.
+ANSWER
+    date > report.txt
+    pwd >> report.txt
+    who >> report.txt
+    ls >> report.txt
+    uname -a >> report.txt
+The first command creates/overwrites the report; subsequent commands append.

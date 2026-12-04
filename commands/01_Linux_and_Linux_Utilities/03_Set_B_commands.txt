@@ -1,0 +1,45 @@
+EXERCISE 1 – LINUX & LINUX UTILITIES
+SET B (Workbook page 4)
+
+QUESTION 1
+List the last three lines of a file.
+ANSWER
+    tail -3 filename
+Displays the last three lines. Replace filename with the actual file name.
+
+QUESTION 2
+Create a file named ______ containing abc.txt appended to itself.
+ANSWER / SAFE DEMONSTRATION
+To make a new file containing the contents of abc.txt twice:
+    cat abc.txt abc.txt > combined.txt
+The literal command `cat abc.txt >> abc.txt` attempts to append a file to itself and should be avoided; it can produce uncontrolled growth or an error.
+
+QUESTION 3
+Display the current month (as a string) and year.
+ANSWER
+    date "+%B %Y"
+Example: December 2026 (actual output depends on the system date).
+
+QUESTION 4
+Display the home directory path.
+ANSWER
+    echo "$HOME"
+Prints the home directory path.
+
+QUESTION 5
+Write the contents of the directory to a file.
+ANSWER
+    ls > directory.txt
+Overwrites directory.txt with the listing of the current directory.
+
+QUESTION 6
+Append at the end of a file the number of lines and the name of the file.
+ANSWER
+    wc -l filename >> report.txt
+Appends the line count and filename to report.txt. Create report.txt first if desired.
+
+QUESTION 7
+Create a file named Manualcp containing the manual for the cp command.
+ANSWER
+    man cp > Manualcp
+Redirects the manual text to Manualcp. On some systems, `man cp | col -b > Manualcp` gives cleaner plain text if col is installed.

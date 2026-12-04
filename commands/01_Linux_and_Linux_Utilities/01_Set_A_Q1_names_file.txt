@@ -1,0 +1,64 @@
+EXERCISE 1 – LINUX & LINUX UTILITIES
+SET A – QUESTION 1 (Workbook page 3)
+
+QUESTION
+Using the cat command, create a file named names.txt containing at least ten names and addresses of friends (first name, surname, street name, city name). Execute the listed commands, explain their use, and state the expected output.
+
+ANSWER – CREATE THE FILE
+    cat > names.txt
+Type ten records, one per line, for example:
+    Amit Sharma MG Road Pune
+    Rahul Patil FC Road Pune
+    Sneha Joshi College Road Nashik
+    Riya Shah Ring Road Surat
+    Neha Verma Karol Bagh Delhi
+    Karan Mehta MI Road Jaipur
+    Priya Singh Hazratganj Lucknow
+    Rohit Kumar Boring Road Patna
+    Anjali Desai CG Road Ahmedabad
+    Vikas Gupta MP Nagar Bhopal
+
+Press Ctrl+D to finish input.
+
+COMMANDS, PURPOSE AND EXPECTED RESULT
+1.    wc -lw names.txt
+      Counts lines (-l) and words (-w); prints both counts and filename.
+
+2.    mkdir ass1 ass2
+      Creates two directories. No output on success.
+
+3.    cp names.txt ass2/
+      Copies names.txt into ass2. No output on success.
+
+4.    cp names.txt list
+      Creates a copy named list in the current directory. No output on success.
+
+5.    tail -3 list
+      Displays the last three lines of list.
+
+6.    rmdir ass2
+      Removes an empty directory only. THIS FAILS now because ass2 contains names.txt.
+      Correct order: rm ass2/names.txt; rmdir ass2.
+
+7.    cd ass2
+      Changes into ass2. Run this BEFORE removing ass2, otherwise it fails.
+
+8.    rm names.txt
+      Deletes names.txt from the current directory.
+
+9.    cd
+      Returns to the user's home directory.
+
+10.   pwd
+      Prints the present working directory path.
+
+11.   ls -l
+      Displays a long listing: permissions, links, owner, group, size, date and name.
+
+12.   mv list list.txt
+      Renames list to list.txt.
+
+13.   grep "Amit" names.txt
+      Displays lines containing Amit. Replace Amit with the blank pattern supplied by the instructor.
+
+ 
